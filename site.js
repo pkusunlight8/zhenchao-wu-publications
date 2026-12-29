@@ -16,6 +16,8 @@ if(id('q')){
  const omit=/学术.{0,4}(?:争端|争议|不端|打假|造假|纠纷|举报|质疑|抄袭)|科研.{0,3}(?:不端|打假|造假|诚信调查)|论文.{0,3}(?:造假|打假|撤稿|抄袭|举报|代写|买卖|质疑)|撤稿|撤文|造假|剽窃|打假|署名争议|署名纠纷|学术纠纷|数据伪造|数据篡改|图像操纵|一稿多投|pubpeer|plagiar|misconduct|fraud|retract|integrity investigation|paper mill|data fabrication|falsification|authorship dispute|(?:research|academic|scientific) (?:dispute|controvers|debate|integrity)/i;
  function run(){
  const raw=id('q').value.trim(),q=norm(raw),exclude=omit.test(q),kind=id('kind').value;
+ const feature=document.querySelector('.featured');
+ if(feature)feature.hidden=!!raw||kind!=='all';
  let s=(' '+q+' ').replace(/([a-z0-9])(?=[\u4e00-\u9fff])|([\u4e00-\u9fff])(?=[a-z0-9])/g,'$1$2 ');
  const matches=[];
  for(const token of tokens){
