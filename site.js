@@ -6,7 +6,7 @@ document.querySelectorAll(".copy").forEach(b=>b.onclick=async()=>{
  try{await navigator.clipboard.writeText(text);done=true}catch{
  const a=document.createElement("textarea"); a.value=text; a.id="manual"; b.parentElement.after(a); a.select();try{done=document.execCommand("copy")}catch{} if(done)a.remove()
  }
- id("toast").textContent=done?"已复制引文 · Reference copied":"请手动复制选中的引文 · Copy the selected text";clearTimeout(timer);timer=setTimeout(()=>{id("toast").textContent=""},2100);
+ id("toast").textContent=done?(b.classList.contains("share")?"已复制导读及原文链接 · Reading note copied":"已复制引文 · Reference copied"):"请手动复制选中的引文 · Copy the selected text";clearTimeout(timer);timer=setTimeout(()=>{id("toast").textContent=""},2100);
 });
 if(id('q')){
  const terms=JSON.parse(id('data').textContent);
@@ -16,7 +16,7 @@ if(id('q')){
  const omit=/学术.{0,4}(?:争端|争议|不端|打假|造假|纠纷|举报|质疑|抄袭)|科研.{0,3}(?:不端|打假|造假|诚信调查)|论文.{0,3}(?:造假|打假|撤稿|抄袭|举报|代写|买卖|质疑)|撤稿|撤文|造假|剽窃|打假|署名争议|署名纠纷|学术纠纷|数据伪造|数据篡改|图像操纵|一稿多投|pubpeer|plagiar|misconduct|fraud|retract|integrity investigation|paper mill|data fabrication|falsification|authorship dispute|(?:research|academic|scientific) (?:dispute|controvers|debate|integrity)/i;
  function run(){
  const raw=id('q').value.trim(),q=norm(raw),exclude=omit.test(q),kind=id('kind').value;
- const feature=document.querySelector('.featured');
+ const feature=id('topics');
  if(feature)feature.hidden=!!raw||kind!=='all';
  let s=(' '+q+' ').replace(/([a-z0-9])(?=[\u4e00-\u9fff])|([\u4e00-\u9fff])(?=[a-z0-9])/g,'$1$2 ');
  const matches=[];
